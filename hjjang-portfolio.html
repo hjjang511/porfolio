@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruooi | Vũ Hoàng Giang — Comic Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Permanent+Marker&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #FAFAFA;
+      --yellow: #FFE000;
+      --cyan: #00C8FF;
+      --magenta: #FF0080;
+      --red: #FF2020;
+      --blue: #0055FF;
+      --border: 4px solid var(--black);
+      --border-thick: 6px solid var(--black);
+      --shadow: 6px 6px 0px var(--black);
+      --shadow-lg: 10px 10px 0px var(--black);
+      --radius: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive;
+      background-color: var(--white);
+      background-image: radial-gradient(circle, #00000018 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* ====== CUSTOM CURSOR ====== */
+    body * {
+      cursor: crosshair;
+    }
+
+    a,
+    button {
+      cursor: pointer;
+    }
+
+    /* ====== SPEED LINES HEADER ====== */
+    .speed-lines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .speed-lines::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: repeating-conic-gradient(from 0deg,
+          transparent 0deg 5.5deg,
+          rgba(255, 224, 0, 0.04) 5.5deg 6deg);
+      animation: spinLines 40s linear infinite;
+    }
+
+    @keyframes spinLines {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ====== HERO SECTION ====== */
+    .hero {
+      position: relative;
+      z-index: 1;
+      background: var(--yellow);
+      border-bottom: var(--border-thick);
+      padding: 24px 20px 20px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 100%;
+      height: 20px;
+      background: repeating-linear-gradient(90deg, var(--black) 0 20px, transparent 20px 40px);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      background: var(--magenta);
+      border: var(--border-thick);
+      box-shadow: var(--shadow);
+      padding: 8px 18px;
+      font-family: 'Bangers', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--white);
+      transform: rotate(-2deg);
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(4rem, 12vw, 9rem);
+      line-height: 0.9;
+      color: var(--black);
+      text-shadow: 8px 8px 0 var(--blue), 14px 14px 0 var(--cyan);
+      letter-spacing: 4px;
+      position: relative;
+    }
+
+    .hero-subtitle {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      color: var(--blue);
+      text-shadow: 3px 3px 0 var(--black);
+      letter-spacing: 3px;
+      margin-top: 6px;
+    }
+
+    .hero-meta {
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--black);
+      margin-top: 12px;
+      border: var(--border);
+      background: var(--white);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      display: inline-block;
+      line-height: 1.8;
+    }
+
+    .hero-avatar {
+      width: clamp(180px, 25vw, 280px);
+      height: clamp(180px, 25vw, 280px);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-lg);
+      background: var(--cyan);
+      border-radius: 50% 45% 55% 40%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(5rem, 12vw, 9rem);
+      flex-shrink: 0;
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(2deg);
+      }
+    }
+
+    .hero-avatar::after {
+      content: '✨';
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      font-size: 2rem;
+      animation: sparkle 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sparkle {
+      from {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+
+      to {
+        transform: scale(1.4) rotate(20deg);
+        opacity: 0.6;
+      }
+    }
+
+    /* ====== ZAP / ONOMATOPOEIA ====== */
+    .zap {
+      font-family: 'Bangers', cursive;
+      display: inline-block;
+      padding: 6px 14px;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      transform: rotate(-4deg);
+      margin: 4px;
+    }
+
+    .zap-yellow {
+      background: var(--yellow);
+    }
+
+    .zap-magenta {
+      background: var(--magenta);
+      color: var(--white);
+    }
+
+    .zap-cyan {
+      background: var(--cyan);
+    }
+
+    .zap-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .zap-red {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* ====== MAIN GRID ====== */
+    .comic-grid {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 16px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ====== PANEL BASE ====== */
+    .panel {
+      border: var(--border-thick);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.18s ease;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(40px) scale(0.96);
+      will-change: transform, opacity;
+    }
+
+    .panel.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.18s ease;
+    }
+
+    .panel:hover {
+      transform: scale(1.03) rotate(0.3deg);
+      box-shadow: 14px 14px 0px var(--black);
+      z-index: 10;
+    }
+
+    .panel-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: 'Bangers', cursive;
+      font-size: 0.85rem;
+      background: var(--black);
+      color: var(--white);
+      padding: 3px 10px;
+      letter-spacing: 2px;
+      z-index: 5;
+    }
+
+    .panel-inner {
+      padding: 24px 22px;
+      height: 100%;
+    }
+
+    /* PANEL COLORS */
+    .bg-yellow {
+      background: var(--yellow);
+    }
+
+    .bg-cyan {
+      background: var(--cyan);
+    }
+
+    .bg-magenta {
+      background: var(--magenta);
+    }
+
+    .bg-blue {
+      background: var(--blue);
+    }
+
+    .bg-white {
+      background: var(--white);
+    }
+
+    .bg-red {
+      background: var(--red);
+    }
+
+    /* ====== ROW LAYOUTS ====== */
+    .row {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+
+    .row .panel {
+      flex: 1;
+      min-width: 260px;
+      margin: 0 -3px -3px 0;
+    }
+
+    .row .panel-lg {
+      flex: 2;
+      min-width: 340px;
+    }
+
+    .row .panel-sm {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .row .panel-xl {
+      flex: 3;
+      min-width: 400px;
+    }
+
+    /* ====== SECTION TITLE ====== */
+    .section-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--black);
+      text-shadow: 4px 4px 0 currentColor;
+      letter-spacing: 3px;
+      margin-bottom: 6px;
+    }
+
+    .section-title.yellow {
+      text-shadow: 4px 4px 0 var(--yellow);
+    }
+
+    .section-title.cyan {
+      text-shadow: 4px 4px 0 var(--cyan);
+    }
+
+    .section-title.white {
+      color: var(--white);
+      text-shadow: 4px 4px 0 var(--black);
+    }
+
+    .section-title.magenta {
+      text-shadow: 4px 4px 0 var(--magenta);
+    }
+
+    /* ====== SPEECH BUBBLE ====== */
+    .bubble {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 18px 18px 18px 4px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.6;
+      position: relative;
+      margin: 12px 0;
+    }
+
+    .bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 22px;
+      border: 12px solid transparent;
+      border-top-color: var(--black);
+    }
+
+    .bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 24px;
+      border: 10px solid transparent;
+      border-top-color: var(--white);
+      z-index: 1;
+    }
+
+    .bubble-right {
+      border-radius: 18px 18px 4px 18px;
+    }
+
+    .bubble-right::after {
+      left: auto;
+      right: 22px;
+    }
+
+    .bubble-right::before {
+      left: auto;
+      right: 24px;
+    }
+
+    .bubble-shout {
+      border-radius: 4px;
+      transform: rotate(-1deg);
+      background: var(--yellow);
+    }
+
+    .bubble-cyan {
+      background: var(--cyan);
+    }
+
+    .bubble-magenta {
+      background: var(--magenta);
+      color: var(--white);
+    }
+
+    /* ====== STAT BARS ====== */
+    .stat-row {
+      margin: 8px 0;
+    }
+
+    .stat-label {
+      font-family: 'Bangers', cursive;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .stat-bar-bg {
+      height: 22px;
+      background: var(--white);
+      border: 3px solid var(--black);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 6px;
+      font-family: 'Bangers', cursive;
+      font-size: 0.8rem;
+      color: var(--white);
+      transition: width 1.2s cubic-bezier(.34, 1.56, .64, 1);
+      width: 0;
+    }
+
+    .stat-bar-fill.animated {
+      width: var(--target-width);
+    }
+
+    .fill-yellow {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .fill-cyan {
+      background: var(--cyan);
+      color: var(--black);
+    }
+
+    .fill-magenta {
+      background: var(--magenta);
+    }
+
+    .fill-blue {
+      background: var(--blue);
+    }
+
+    .fill-red {
+      background: var(--red);
+    }
+
+    /* ====== SKILL TAGS ====== */
+    .skill-tag {
+      display: inline-block;
+      font-family: 'Bangers', cursive;
+      font-size: 1rem;
+      letter-spacing: 1.5px;
+      border: 3px solid var(--black);
+      padding: 5px 12px;
+      margin: 4px;
+      box-shadow: 4px 4px 0 var(--black);
+      transition: transform 0.1s, box-shadow 0.1s;
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--black);
+    }
+
+    /* ====== BUTTON ====== */
+    .btn-comic {
+      font-family: 'Bangers', cursive;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      border: var(--border-thick);
+      box-shadow: var(--shadow);
+      padding: 12px 28px;
+      background: var(--yellow);
+      color: var(--black);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-comic:hover {
+      transform: translate(4px, 4px);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    .btn-comic:active {
+      transform: translate(6px, 6px);
+      box-shadow: 0 0 0 var(--black);
+    }
+
+    .btn-magenta {
+      background: var(--magenta);
+      color: var(--white);
+    }
+
+    .btn-cyan {
+      background: var(--cyan);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    /* ====== POW SHAPE ====== */
+    .pow-shape {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Bangers', cursive;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      letter-spacing: 3px;
+      padding: 16px 22px;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      text-align: center;
+      animation: powPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes powPulse {
+
+      0%,
+      100% {
+        transform: scale(1) rotate(-5deg);
+      }
+
+      50% {
+        transform: scale(1.08) rotate(5deg);
+      }
+    }
+
+    /* ====== EXPLOSION SHAPE ====== */
+    .explosion {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--black);
+      font-family: 'Bangers', cursive;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      letter-spacing: 2px;
+      padding: 20px 24px;
+      clip-path: polygon(50% 0%, 56% 26%, 79% 9%, 68% 32%, 97% 32%, 74% 48%, 96% 67%, 68% 61%, 73% 89%, 50% 72%, 27% 89%, 32% 61%, 4% 67%, 26% 48%, 3% 32%, 32% 32%, 21% 9%, 44% 26%);
+      text-align: center;
+      animation: explodePulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes explodePulse {
+
+      0%,
+      100% {
+        transform: scale(1) rotate(2deg);
+      }
+
+      50% {
+        transform: scale(1.05) rotate(-3deg);
+      }
+    }
+
+    /* ====== FACT CARD ====== */
+    .fact-card {
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      margin: 8px 0;
+      position: relative;
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+    }
+
+    .fact-card::before {
+      content: '⚡';
+      position: absolute;
+      top: -12px;
+      left: 10px;
+      font-size: 1.4rem;
+      background: var(--yellow);
+      border: 3px solid var(--black);
+      padding: 2px 6px;
+    }
+
+    /* ====== TIMELINE ====== */
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin: 14px 0;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 24px;
+      height: 24px;
+      background: var(--black);
+      border: 3px solid var(--black);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--white);
+    }
+
+    .timeline-content {
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .timeline-year {
+      font-family: 'Bangers', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      color: var(--blue);
+      display: block;
+    }
+
+    /* ====== CONTACT SECTION ====== */
+    .contact-section {
+      background: var(--black);
+      border-top: var(--border-thick);
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: radial-gradient(circle, #ffffff18 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: var(--yellow);
+      text-shadow: 6px 6px 0 var(--magenta);
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    /* ====== DIVIDER ====== */
+    .divider {
+      height: 6px;
+      background: repeating-linear-gradient(90deg, var(--black) 0 20px, var(--yellow) 20px 40px, var(--black) 40px 60px, var(--cyan) 60px 80px);
+      margin: 0;
+    }
+
+    /* ====== SCROLLING TICKER ====== */
+    .ticker-wrap {
+      background: var(--black);
+      border-top: var(--border);
+      border-bottom: var(--border);
+      overflow: hidden;
+      padding: 10px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 20s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: 'Bangers', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      color: var(--yellow);
+      padding: 0 30px;
+    }
+
+    .ticker-item span {
+      color: var(--cyan);
+      margin: 0 8px;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 40px 16px 30px;
+      }
+
+      .hero-inner {
+        flex-direction: column-reverse;
+        align-items: center;
+        text-align: center;
+        gap: 30px;
+      }
+
+      .hero-text {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-title {
+        font-size: clamp(3.5rem, 15vw, 6rem);
+        text-shadow: 5px 5px 0 var(--blue), 10px 10px 0 var(--cyan);
+      }
+
+      .hero-avatar {
+        width: 180px;
+        height: 180px;
+        align-self: center;
+      }
+
+      .hero-badge {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+      }
+
+      .tabs-nav {
+        gap: 10px;
+        padding: 10px;
+      }
+
+      .tab-btn {
+        font-size: 1.1rem;
+        padding: 10px 16px;
+        box-shadow: 4px 4px 0 var(--yellow);
+        flex: 1;
+        min-width: 140px;
+      }
+
+      .tab-btn.active {
+        box-shadow: 2px 2px 0 var(--yellow);
+        transform: translate(2px, 2px);
+      }
+
+      .row {
+        flex-direction: column;
+      }
+
+      .row .panel,
+      .row .panel-lg,
+      .row .panel-sm,
+      .row .panel-xl {
+        min-width: unset;
+        width: 100%;
+        flex: unset;
+        margin: 0 0 16px 0;
+        /* Add gap between stacked panels */
+      }
+
+      .panel:hover {
+        transform: scale(1.01) rotate(0deg);
+        /* Reduce hover effect on mobile */
+        box-shadow: var(--shadow-lg);
+      }
+
+      .panel-inner {
+        padding: 20px 16px;
+      }
+
+      .section-title {
+        font-size: 2.2rem;
+      }
+
+      .bubble {
+        font-size: 0.95rem;
+        padding: 12px 14px;
+      }
+
+      .chapter-banner {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        margin-top: 10px;
+      }
+
+      .qa-container {
+        padding: 0 12px 40px;
+      }
+
+      .q-card {
+        padding: 20px 16px;
+      }
+
+      .q-text {
+        font-size: 1.2rem;
+      }
+
+      .ans-text {
+        font-size: 1rem;
+      }
+
+      .btn-submit-qa {
+        width: 100%;
+        font-size: 1.6rem;
+        padding: 14px 20px;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .scroll-progress-container {
+        display: block;
+      }
+
+      .ticker {
+        animation-duration: 35s;
+        /* Slower ticker on mobile for readability */
+      }
+
+      /* Better touch feedback */
+      .btn-comic:active,
+      .tab-btn:active {
+        transform: translate(6px, 6px);
+        box-shadow: 0 0 0 var(--black);
+        background: var(--cyan);
+      }
+
+      .ans-label:active {
+        background: var(--yellow);
+        transform: scale(0.98);
+      }
+
+      .zap:active {
+        transform: scale(1.2) rotate(10deg);
+      }
+    }
+
+    @media (hover: none) {
+
+      /* Disable hover effects on touch devices to prevent "stuck" states */
+      .panel:hover {
+        transform: none;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-comic:hover {
+        transform: none;
+        box-shadow: var(--shadow);
+      }
+
+      .skill-tag:hover {
+        transform: none;
+        box-shadow: 4px 4px 0 var(--black);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 3.5rem;
+      }
+
+      .hero-avatar {
+        width: 150px;
+        height: 150px;
+      }
+
+      .flash-pow {
+        font-size: 4rem;
+      }
+    }
+
+    /* ====== HALFTONE OVERLAY on some panels ====== */
+    .halftone-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px);
+      background-size: 10px 10px;
+      pointer-events: none;
+    }
+
+    /* ====== PAGE CHAPTER LABELS ====== */
+    .chapter-banner {
+      background: var(--black);
+      color: var(--yellow);
+      font-family: 'Bangers', cursive;
+      font-size: 1rem;
+      letter-spacing: 5px;
+      text-align: center;
+      padding: 10px;
+      position: relative;
+      z-index: 1;
+      border-top: var(--border-thick);
+      border-bottom: var(--border-thick);
+    }
+
+    .chapter-banner em {
+      color: var(--magenta);
+      font-style: normal;
+    }
+
+    /* ====== ANIMATED PANEL ENTRANCE ====== */
+    .from-left {
+      transform: translateX(-60px) scale(0.96);
+      opacity: 0;
+    }
+
+    .from-right {
+      transform: translateX(60px) scale(0.96);
+      opacity: 0;
+    }
+
+    .from-bottom {
+      transform: translateY(60px) scale(0.96);
+      opacity: 0;
+    }
+
+    .panel.visible.from-left,
+    .panel.visible.from-right,
+    .panel.visible.from-bottom {
+      transform: translateX(0) translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* ====== HOBBIT HOLE CHAR ====== */
+    .big-emoji {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1;
+    }
+
+    .medium-emoji {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    /* ====== PROGRESS BADGE ====== */
+    .level-badge {
+      display: inline-block;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      font-family: 'Bangers', cursive;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      padding: 8px 20px;
+      transform: rotate(2deg);
+      margin-bottom: 12px;
+    }
+
+    /* ====== SCROLLBAR ====== */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--yellow);
+      border: 3px solid var(--black);
+    }
+
+    /* ====== NOISE TEXTURE on hero ====== */
+    .hero-noise::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* ====== TABS & TRANSITION ====== */
+    .tabs-nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      background: var(--black);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      border-bottom: 3px solid var(--yellow);
+    }
+
+    .scroll-progress-container {
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: var(--black);
+      overflow: hidden;
+      display: none;
+      /* Only show on mobile or when active */
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--magenta);
+      border-right: 2px solid var(--white);
+      transition: width 0.1s ease-out;
+    }
+
+    .tab-btn {
+      font-family: 'Bangers', cursive;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      padding: 12px 24px;
+      border: var(--border-thick);
+      box-shadow: 6px 6px 0 var(--yellow);
+      background: var(--white);
+      color: var(--black);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--magenta);
+      color: var(--white);
+      box-shadow: 2px 2px 0 var(--yellow);
+      transform: translate(4px, 4px);
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .transition-flash {
+      position: fixed;
+      inset: 0;
+      background: var(--yellow);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease;
+    }
+
+    .transition-flash.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .flash-pow {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(4rem, 15vw, 10rem);
+      color: var(--red);
+      text-shadow: 10px 10px 0 var(--black), -4px -4px 0 var(--cyan);
+      transform: scale(0) rotate(-10deg);
+      transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .transition-flash.active .flash-pow {
+      transform: scale(1) rotate(5deg);
+    }
+
+    /* ====== QUESTIONNAIRE UI ====== */
+    .qa-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 16px 60px;
+    }
+
+    .q-card {
+      background: var(--white);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 30px;
+      padding: 24px;
+      padding-top: 36px;
+      position: relative;
+    }
+
+    .q-num {
+      position: absolute;
+      top: -15px;
+      left: -15px;
+      background: var(--cyan);
+      border: var(--border);
+      font-family: 'Bangers', cursive;
+      font-size: 1.5rem;
+      padding: 5px 12px;
+      transform: rotate(-5deg);
+      box-shadow: 4px 4px 0 var(--black);
+      z-index: 2;
+    }
+
+    .q-text {
+      font-family: 'Bangers', cursive;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      color: var(--black);
+    }
+
+    .ans-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .ans-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .ans-label {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      border: 3px solid var(--black);
+      background: #fafafa;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ans-label:hover {
+      background: var(--yellow);
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0 var(--black);
+    }
+
+    .ans-label input {
+      display: none;
+    }
+
+    .ans-label input:checked+.ans-text {
+      color: var(--white);
+    }
+
+    .ans-label:has(input:checked) {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: inset 4px 4px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .ans-text {
+      margin-left: 8px;
+      font-family: 'Comic Neue', cursive;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .final-result-card {
+      display: none;
+      background: var(--magenta);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-lg);
+      padding: 30px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .final-result-card.active {
+      display: block;
+      animation: explodePulse 1s ease;
+    }
+
+    .btn-submit-qa {
+      display: block;
+      margin: 40px auto;
+      font-family: 'Bangers', cursive;
+      font-size: 2rem;
+      padding: 16px 40px;
+      background: var(--yellow);
+      color: var(--black);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn-submit-qa:hover {
+      transform: translate(4px, 4px);
+      box-shadow: 6px 6px 0 var(--black);
+    }
+
+    .btn-submit-qa:active {
+      transform: translate(10px, 10px);
+      box-shadow: 0 0 0 var(--black);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="speed-lines" aria-hidden="true"></div>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero hero-noise" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-badge">✦ ISSUE #2003 — FIRST EDITION ✦</div>
+        <h1 class="hero-title">VŨ HOÀNG<br>GIANG</h1>
+        <p class="hero-subtitle">A.K.A &nbsp;<span
+            style="color:var(--magenta);text-shadow:3px 3px 0 var(--black)">Ruooi</span></p>
+        <div class="hero-meta">
+          📅 Ấn bản: <strong>05/11/2003</strong> &nbsp;|&nbsp; 📍 <strong>Ngọc Hồi, Hà Nội</strong><br>
+          🌏 Quê quán: <strong>Earth-616 (Việt Nam)</strong> &nbsp;|&nbsp; ♏ <strong>Hổ Cáp</strong>
+        </div>
+        <div style="margin-top:16px;">
+          <span class="zap zap-magenta">POW!</span>
+          <span class="zap zap-cyan">ZAP!</span>
+          <span class="zap zap-yellow">BAM!</span>
+        </div>
+      </div>
+      <div class="hero-avatar" aria-label="Avatar hjjang">
+        <img src="avatar.png" alt="Avatar HJJANG"
+          style="width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: inherit;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TICKER ====== -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span class="ticker-item">VŨ HOÀNG GIANG<span>★</span></span>
+      <span class="ticker-item">Ruooi<span>★</span></span>
+      <span class="ticker-item">BORN 2003<span>★</span></span>
+      <span class="ticker-item">EARTH-616<span>★</span></span>
+      <span class="ticker-item">NGỌC HỒI HÀ NỘI<span>★</span></span>
+      <span class="ticker-item">BỌ CẠP<span>★</span></span>
+      <span class="ticker-item">LIÊM TRINH THAM LANG<span>★</span></span>
+      <!-- clone for seamless loop -->
+      <span class="ticker-item">VŨ HOÀNG GIANG<span>★</span></span>
+      <span class="ticker-item">Ruooi<span>★</span></span>
+      <span class="ticker-item">BORN 2003<span>★</span></span>
+      <span class="ticker-item">EARTH-616<span>★</span></span>
+      <span class="ticker-item">NGỌC HỒI HÀ NỘI<span>★</span></span>
+      <span class="ticker-item">BỌ CẠP<span>★</span></span>
+      <span class="ticker-item">LIÊM TRINH THAM LANG<span>★</span></span>
+    </div>
+  </div>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab('tab-profile', this)">📄 TẬP 1: GIỚI THIỆU HJJANG</button>
+    <button class="tab-btn" onclick="switchTab('tab-questions', this)">❓ TẬP 2: HỎI XOÁY ĐÁP XOAY</button>
+    <div class="scroll-progress-container">
+      <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+  </nav>
+
+  <div class="transition-flash" id="transitionFlash">
+    <div class="flash-pow">ZAP!</div>
+  </div>
+
+  <div id="tab-profile" class="tab-content active">
+
+    <!-- ====== CHAPTER 1: NHÂN VẬT CHÍNH ====== -->
+    <div class="chapter-banner">✦ CHƯƠNG 1 <em>— NHÂN VẬT CHÍNH XUẤT HIỆN —</em> ✦</div>
+
+    <main class="comic-grid">
+
+      <!-- ROW 1 -->
+      <div class="row">
+        <!-- Intro panel -->
+        <div class="panel panel-lg bg-cyan from-left halftone-overlay" style="transition-delay:0.05s">
+          <div class="panel-label">PAGE 01</div>
+          <div class="panel-inner">
+            <p class="section-title">HELLO!</p>
+            <div class="bubble" style="margin-top:28px;">
+              Yo! Em là <strong>Vũ Hoàng Giang</strong>, còn hay được gọi là <strong>Ruooi</strong> — nickname từ cấp 2,
+              chưa biết sao lại bị gọi z
+            </div>
+            <div class="bubble bubble-shout" style="margin-top:28px;">
+              Xuất bản lần đầu ngày <strong>05/11/2003</strong>, căn cứ tại <strong>Ngọc Hồi, Hà Nội</strong>. Quê gốc:
+              <strong>Earth-616</strong> (aka Việt Nam của chúng ta ạ!)
+            </div>
+            <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+              <span class="zap zap-blue">♏ BỌ CẠP</span>
+              <span class="zap zap-magenta">🔮 LIÊM TRINH THAM LANG</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avatar panel -->
+        <div class="panel panel-sm bg-magenta from-right" style="transition-delay:0.15s">
+          <div class="panel-label">PAGE 02</div>
+          <div class="panel-inner"
+            style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:280px;">
+            <div class="big-emoji"
+              style="animation:float 3s ease-in-out infinite; width:120px; height:120px; border-radius:50%; border:4px solid var(--black); overflow:hidden; background:var(--yellow); margin:0 auto;">
+              <img src="avatar.png" alt="Avatar Ruooi"
+                style="width:100%; height:100%; object-fit:cover; display:block; object-position: center top;">
+            </div>
+            <p class="section-title white" style="margin-top:16px;">Ruooi</p>
+            <p
+              style="font-family:'Bangers',cursive;font-size:1.2rem;color:var(--yellow);letter-spacing:2px;text-shadow:2px 2px 0 var(--black);">
+              The One & Only
+            </p>
+            <div style="margin-top:16px;">
+              <span class="pow-shape" style="font-size:1.2rem; padding:12px 16px;">WOW!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 2: STATS -->
+      <div class="chapter-banner" style="font-size:0.85rem; border-top:none;">✦ CHƯƠNG 2 <em>— CHỈ SỐ NHÂN VẬT —</em> ✦
+      </div>
+      <div class="row">
+        <!-- Stats panel -->
+        <div class="panel panel-lg bg-yellow from-left" style="transition-delay:0.1s">
+          <div class="panel-label">PAGE 03</div>
+          <div class="panel-inner">
+            <div class="level-badge">⚔️ STAT SHEET</div>
+            <p class="section-title yellow" style="margin-bottom:18px;">CHỈ SỐ<br>Ruooi</p>
+
+            <div class="stat-row">
+              <div class="stat-label">⚽ THỂ THAO (Football + Cầu Lông)</div>
+              <div class="stat-bar-bg">
+                <div class="stat-bar-fill fill-blue" style="--target-width:88%">88</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label">🎤 ĐAM MÊ CẦM MIC</div>
+              <div class="stat-bar-bg">
+                <div class="stat-bar-fill fill-magenta" style="--target-width:99%">99</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label">🎵 CHẤT NHẠC (Rock/Pop/Ballad/Rap)</div>
+              <div class="stat-bar-bg">
+                <div class="stat-bar-fill fill-cyan" style="--target-width:92%">92</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label">🎤 HÁT HAY (reality check)</div>
+              <div class="stat-bar-bg">
+                <div class="stat-bar-fill fill-red" style="--target-width:60%">60</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label">🍳 NẤU ĂN</div>
+              <div class="stat-bar-bg">
+                <div class="stat-bar-fill" style="--target-width:12%; background:var(--black)">12</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label">💤 LƯỜI (Debuff)</div>
+              <div class="stat-bar-bg">
+                <div class="stat-bar-fill fill-red" style="--target-width:95%">95</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label">🧠 NHỚ TÊN NGƯỜI MỚI GẶP</div>
+              <div class="stat-bar-bg">
+                <div class="stat-bar-fill" style="--target-width:18%; background:#555">18</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Debuffs panel -->
+        <div class="panel panel-sm bg-white from-right" style="transition-delay:0.2s">
+          <div class="panel-label">PAGE 04</div>
+          <div class="panel-inner">
+            <p class="section-title magenta">KẺ THÙ<br>KHÔNG ĐỘI TRỜI CHUNG</p>
+            <div class="bubble bubble-magenta" style="margin-top:24px; color:var(--white)">
+              <strong>💬</strong> Mấy cái <strong>lời hứa lèo</strong>?? Tui KHÔNG chịu được nhaaaa 🔥🔥🔥
+            </div>
+            <div class="bubble" style="margin-top:28px;">
+              📚 <strong>Đọc sách</strong>... chắc kiếp sau may ra tui mới chịu ngồi đọc hehe
+            </div>
+            <div style="margin-top:20px; text-align:center;">
+              <div class="explosion">DEBUFF!</div>
+            </div>
+            <div style="margin-top:16px;">
+              <span class="skill-tag" style="background:var(--red);color:var(--white);">- HAY QUÊN</span>
+              <span class="skill-tag" style="background:var(--red);color:var(--white);">- LƯỜI</span>
+              <span class="skill-tag" style="background:var(--red);color:var(--white);">- NẤU ĂN KÉM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 3 -->
+      <div class="chapter-banner" style="font-size:0.85rem; border-top:none;">✦ CHƯƠNG 3 <em>— SIÊU NĂNG LỰC & SỞ THÍCH
+          —</em> ✦</div>
+      <div class="row">
+
+        <!-- Powers panel -->
+        <div class="panel panel-sm bg-blue from-left" style="transition-delay:0.05s">
+          <div class="panel-label">PAGE 05</div>
+          <div class="panel-inner">
+            <p class="section-title white">⚡ SIÊU<br>NĂNG LỰC</p>
+            <div class="bubble bubble-cyan" style="margin-top:24px;">
+              🌀 <strong>ĐA DI NĂNG</strong> — Gì cũng biết... nhưng chỉ biết chút chút thôi nha! Jack of all trades,
+              master of vibes 😂
+            </div>
+            <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:6px;">
+              <span class="skill-tag" style="background:var(--yellow);">💻 IT</span>
+              <span class="skill-tag" style="background:var(--yellow);">⚽ SPORT</span>
+              <span class="skill-tag" style="background:var(--yellow);">🎵 MUSIC</span>
+              <span class="skill-tag" style="background:var(--cyan);">🎨 CREATIVE</span>
+              <span class="skill-tag" style="background:var(--cyan);">📱 TECH</span>
+              <span class="skill-tag" style="background:var(--cyan);">🗣️ TALK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hobbies panel -->
+        <div class="panel panel-lg bg-white from-right" style="transition-delay:0.1s">
+          <div class="panel-label">PAGE 06</div>
+          <div class="panel-inner">
+            <p class="section-title cyan">SỞ THÍCH<br>& BUFF</p>
+            <div class="timeline-item" style="margin-top:20px;">
+              <div class="timeline-dot">⚽</div>
+              <div class="timeline-content">
+                <span class="timeline-year">THỂ THAO — BUFF +88 ATK</span>
+                Đá bóng, đánh cầu lông. Hay gọi tui ra sân là tui đi ngay, không cần mời 2 lần!
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">🎤</div>
+              <div class="timeline-content">
+                <span class="timeline-year">HÁT HÒ — BUFF +99 SPIRIT</span>
+                Nhạc gì cũng nhảy: Rock, Pop, Ballad, Rap... Mic ai mà để chỗ thì tui cầm đó!
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background:var(--cyan)">💙</div>
+              <div class="timeline-content">
+                <span class="timeline-year">MÀU YÊU THÍCH — XANH DƯƠNG</span>
+                Tại sao? Vì nó cool. Hết. Không cần giải thích thêm 😌
+              </div>
+            </div>
+            <div class="bubble" style="margin-top:8px; background:var(--yellow);">
+              🐱 Nhà có nuôi <strong>1 boss mèo</strong> — tui hầu boss hàng ngày, không được phép từ chối!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 4: BIG QUOTE + FACT -->
+      <div class="chapter-banner" style="font-size:0.85rem; border-top:none;">✦ CHƯƠNG 4 <em>— BẠN CÓ BIẾT? —</em> ✦
+      </div>
+      <div class="row">
+
+        <!-- Big fact panel -->
+        <div class="panel panel-xl bg-yellow from-bottom" style="transition-delay:0.05s; halftone-overlay">
+          <div class="panel-label">PAGE 07</div>
+          <div class="panel-inner" style="display:flex; gap:30px; align-items:center; flex-wrap:wrap;">
+            <div style="flex:1; min-width:200px;">
+              <p class="section-title"
+                style="font-size:clamp(2.5rem,6vw,5rem); text-shadow:6px 6px 0 var(--magenta); line-height:0.95;">
+                BẠN<br>CÓ BIẾT?</p>
+              <div class="bubble" style="margin-top:20px; max-width:500px;">
+                💡 Ruooi <strong>cực kỳ quý trẻ em và động vật</strong>! Gặp con nít hay thú cưng là mắt sáng lên ngay —
+                phần mềm kích hoạt mode "aww" tự động 🐱👶
+              </div>
+              <div class="bubble bubble-shout" style="margin-top:28px; max-width:500px;">
+                🐈 Tại gia có <strong>1 con mèo đang thống trị</strong> toàn bộ lãnh thổ ngôi nhà. Chủ nhà chỉ là khách
+                thuê thôi.
+              </div>
+            </div>
+            <div style="text-align:center; flex-shrink:0;">`
+              <div style="font-size:clamp(5rem,15vw,10rem); animation:float 2.5s ease-in-out infinite;">🐈</div>
+              <p style="font-family:'Bangers',cursive;font-size:1.4rem;letter-spacing:2px;color:var(--black);">BOSS OF
+                THE
+                HOUSE</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Star chart -->
+        <div class="panel panel-sm bg-black from-right"
+          style="transition-delay:0.15s; background:var(--black)!important;">
+          <div class="panel-label" style="background:var(--yellow);color:var(--black);">PAGE 08</div>
+          <div class="panel-inner"
+            style="min-height:280px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+            <div style="font-size:3rem; margin-bottom:8px;">♏</div>
+            <p
+              style="font-family:'Bangers',cursive; font-size:2.2rem; color:var(--yellow); text-shadow:3px 3px 0 var(--magenta); letter-spacing:3px;">
+              BỌ CẠP</p>
+            <p
+              style="font-family:'Comic Neue',cursive; font-weight:700; color:var(--white); font-size:0.95rem; margin-top:8px; line-height:1.7;">
+              Đam mê cuồng nhiệt 🔥<br>
+              Trung thành với bạn bè 💙<br>
+              Ghét lời hứa lèo ⚡<br>
+              Bí ẩn đến mức... tự mình cũng không hiểu mình 😂
+            </p>
+            <div
+              style="margin-top:16px; padding:10px 16px; background:var(--magenta); border:3px solid var(--yellow); font-family:'Bangers',cursive; font-size:1.1rem; color:var(--white); letter-spacing:2px;">
+              🔮 LIÊM TRINH THAM LANG
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 5: TALENT SHOW -->
+      <div class="chapter-banner" style="font-size:0.85rem; border-top:none;">✦ CHƯƠNG 5 <em>— SHOW TÀI NĂNG —</em> ✦
+      </div>
+      <div class="row">
+        <div class="panel panel-xl bg-cyan from-left" style="transition-delay:0.05s;">
+          <div class="panel-label">PAGE 09</div>
+          <div class="panel-inner">
+            <p class="section-title black"
+              style="text-align:center; font-size:clamp(2.5rem,6vw,5rem); margin-bottom: 20px;">
+              MINI CONCERT 🎤
+            </p>
+            <div class="bubble bubble-bottom"
+              style="margin: 0 auto 30px auto; max-width: 600px; text-align:center; font-size: 1.1rem; background: var(--white);">
+              Tui đã cảnh báo là tui <strong>hát không hay</strong> rồi nha, nhưng đam mê thì KHÔNG THỂ cản bước! Mời
+              quý
+              vị thưởng thức... 🎶
+            </div>
+            <!-- Video Frame Placeholder -->
+            <div
+              style="border: var(--border-thick); box-shadow: var(--shadow); background: var(--black); padding: 12px; max-width: 800px; margin: 0 auto; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; position: relative;">
+              <div
+                style="color: var(--yellow); font-family: 'Bangers', cursive; font-size: 2rem; letter-spacing: 2px; text-align:center;">
+                <span class="zap zap-magenta" style="display:inline-block; margin-bottom:10px;">PLAY!</span><br>
+                [ CHÈN VIDEO HÁT VÀO ĐÂY ]<br>
+                <span
+                  style="font-size: 1rem; color: var(--cyan); font-family: 'Comic Neue', cursive; letter-spacing: 0;">thay
+                  phần này bằng thẻ &lt;iframe&gt; YouTube</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 6: FINAL CTA -->
+      <div class="chapter-banner" style="font-size:0.85rem; border-top:none;">✦ CHƯƠNG CUỐI <em>— KẾT THÚC? KHÔNG! ĐÂY
+          MỚI
+          LÀ KHỞI ĐẦU! —</em> ✦</div>
+      <div class="row">
+        <div class="panel bg-magenta from-left" style="transition-delay:0.05s; flex:2; min-width:280px;">
+          <div class="panel-label">THE END?</div>
+          <div class="panel-inner"
+            style="min-height:200px; display:flex; flex-direction:column; justify-content:center;">
+            <p class="section-title white" style="font-size:clamp(2rem,6vw,4rem);">GẶP LẠI<br>NHAU NHÉ!</p>
+            <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="mailto:Ruooi@email.com" class="btn-comic btn-blue">📧 LIÊN HỆ NGAY!</a>
+              <a href="#home" class="btn-comic">🔝 LÊN ĐẦU</a>
+            </div>
+          </div>
+        </div>
+        <div class="panel bg-yellow from-right" style="transition-delay:0.15s; flex:1; min-width:220px;">
+          <div class="panel-label">BONUS</div>
+          <div class="panel-inner"
+            style="min-height:200px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+            <div class="medium-emoji" style="animation:float 2s ease-in-out infinite;">🎤</div>
+            <p
+              style="font-family:'Bangers',cursive; font-size:1.4rem; letter-spacing:2px; margin-top:12px; color:var(--black);">
+              HÁT KHÔNG HAY<br>NHƯNG ĐAM MÊ<br>CẦM MIC
+            </p>
+            <div class="pow-shape" style="margin-top:16px; font-size:1.4rem; padding:14px 18px;">HJIANG</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div> <!-- End #tab-profile -->
+
+  <!-- ====== TAB 2: QUESTIONS ====== -->
+  <div id="tab-questions" class="tab-content">
+    <div class="chapter-banner">✦ HỎI XOÁY ĐÁP XOAY <em>— BẠN HIỂU HJJANG ĐẾN MỨC NÀO? —</em> ✦</div>
+
+    <div class="qa-container">
+      <div class="bubble bubble-bottom"
+        style="margin: 0 auto 40px auto; max-width: 600px; text-align:center; font-size: 1.1rem; background: var(--white);">
+        Ê! Dám chơi không? Trả lời 15 câu siêu nhảm nhí này để xem độ "hợp cạ" của tui với ông đến đâu nha! Trả lời xong
+        nhớ gửi kết quả cho tui 🤣
+      </div>
+
+      <form id="qaForm" onsubmit="handleQASubmit(event)">
+        <!-- Identification Field -->
+        <div class="q-card" style="border-color: var(--magenta); background: rgba(255, 0, 128, 0.05);">
+          <div class="q-num" style="background: var(--magenta); color: var(--white);">ID</div>
+          <div class="q-text">Họ và tên của bồ là gì?</div>
+          <input type="text" id="userName" name="userName" required placeholder="Nhập tên tại đây..."
+            style="width: 100%; padding: 14px; font-family: 'Comic Neue', cursive; font-size: 1.2rem; font-weight: bold; border: var(--border); outline: none;">
+        </div>
+        <!-- Q1 -->
+        <div class="q-card">
+          <div class="q-num">#01</div>
+          <div class="q-text">Sáng báo thức reo, phản ứng của bạn là gì?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q1" value="0" required><span class="ans-text">Tắt ngủ
+                tiếp luôn 😴</span></label>
+            <label class="ans-label"><input type="radio" name="q1" value="1"><span class="ans-text">Bật dậy 1 giây như
+                lò xo 🦾</span></label>
+            <label class="ans-label"><input type="radio" name="q1" value="0"><span class="ans-text">Lướt đth thêm 5p
+                (rồi 50p) 📱</span></label>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-card">
+          <div class="q-num">#02</div>
+          <div class="q-text">Gu âm nhạc của bạn thiên về?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q2" value="0" required><span class="ans-text">Nhạc quẩy
+                xập xình 🎧</span></label>
+            <label class="ans-label"><input type="radio" name="q2" value="1"><span class="ans-text">Ballad suy / Chữa
+                lành 🩹</span></label>
+            <label class="ans-label"><input type="radio" name="q2" value="1"><span class="ans-text">Rock / Rap bao cháy
+                🔥</span></label>
+            <label class="ans-label"><input type="radio" name="q2" value="1"><span class="ans-text">Nhạc gì tui cũng
+                thụt 🕺</span></label>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-card">
+          <div class="q-num">#03</div>
+          <div class="q-text">Đi cafe cuối tuần, bạn làm gì?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q3" value="0" required><span class="ans-text">Chạy
+                deadline sấp mặt 💻</span></label>
+            <label class="ans-label"><input type="radio" name="q3" value="1"><span class="ans-text">Ngồi buôn dưa xuyên
+                biên giới 🗣️</span></label>
+            <label class="ans-label"><input type="radio" name="q3" value="0"><span class="ans-text">Chụp 800 tấm ảnh
+                sống ảo 📸</span></label>
+            <label class="ans-label"><input type="radio" name="q3" value="1"><span class="ans-text">Chỉ ngồi ngây người
+                ra nhìn ☕</span></label>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-card">
+          <div class="q-num">#04</div>
+          <div class="q-text">Món ăn tinh thần không thể thiếu hàng ngày?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q4" value="0" required><span class="ans-text">Lướt Tiktok
+                tới sáng 📱</span></label>
+            <label class="ans-label"><input type="radio" name="q4" value="1"><span class="ans-text">Âm nhạc là chân lý
+                🎵</span></label>
+            <label class="ans-label"><input type="radio" name="q4" value="1"><span class="ans-text">Nựng chó mèo
+                🐱🐶</span></label>
+            <label class="ans-label"><input type="radio" name="q4" value="1"><span class="ans-text">Vận động chút cho
+                toát mồ hôi 🏃‍♂️</span></label>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-card">
+          <div class="q-num">#05</div>
+          <div class="q-text">Thái độ khi gặp đứa hay "hứa lèo"?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q5" value="1" required><span class="ans-text">Ghim đứt
+                ruột gan!!! 🤬</span></label>
+            <label class="ans-label"><input type="radio" name="q5" value="0"><span class="ans-text">Thôi kệ nó, chả thèm
+                cãi 🤷‍♂️</span></label>
+            <label class="ans-label"><input type="radio" name="q5" value="1"><span class="ans-text">Cạch mặt luôn chứ
+                nói gì nữa ⚔️</span></label>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="q-card">
+          <div class="q-num">#06</div>
+          <div class="q-text">Năng lực sinh tồn trong bếp?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q6" value="0" required><span class="ans-text">MasterChef
+                tương lai 🧑‍🍳</span></label>
+            <label class="ans-label"><input type="radio" name="q6" value="1"><span class="ans-text">Biết luộc rau, nấu
+                mì tôm 🍜</span></label>
+            <label class="ans-label"><input type="radio" name="q6" value="1"><span class="ans-text">Thảm họa! Mở app gọi
+                đồ ăn đê 🛵</span></label>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="q-card">
+          <div class="q-num">#07</div>
+          <div class="q-text">Đi chơi xa, bạn thuộc tuýp người?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q7" value="0" required><span class="ans-text">Lên plan
+                từng phút một 📋</span></label>
+            <label class="ans-label"><input type="radio" name="q7" value="1"><span class="ans-text">Tới đâu hay tới đó
+                =)) 🌍</span></label>
+            <label class="ans-label"><input type="radio" name="q7" value="1"><span class="ans-text">Chỉ việc xách balo
+                đi theo leader 🎒</span></label>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="q-card">
+          <div class="q-num">#08</div>
+          <div class="q-text">Tin nhắn đến báo chấm đỏ, bạn sẽ?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q8" value="0" required><span class="ans-text">Rep trong
+                vòng 1 giây ⚡</span></label>
+            <label class="ans-label"><input type="radio" name="q8" value="0"><span class="ans-text">Seen đã... tí rep
+                👀</span></label>
+            <label class="ans-label"><input type="radio" name="q8" value="1"><span class="ans-text">3 ngày sau mới nhớ
+                ra để rep 🐌</span></label>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="q-card">
+          <div class="q-num">#09</div>
+          <div class="q-text">Khi bị dí deadline, bạn sẽ làm gì?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q9" value="0" required><span class="ans-text">Cày xuyên
+                đêm, cày hộc máu 💀</span></label>
+            <label class="ans-label"><input type="radio" name="q9" value="1"><span class="ans-text">Bình tâm như người
+                đi trên dây 🧘‍♂️</span></label>
+            <label class="ans-label"><input type="radio" name="q9" value="0"><span class="ans-text">Ngồi khóc 1 lúc rồi
+                mới cày 😭</span></label>
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="q-card">
+          <div class="q-num">#10</div>
+          <div class="q-text">Bạn thích nhóm màu nào nhất?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q10" value="1" required><span class="ans-text">Xanh dương
+                / Cyan cool ngầu 💙</span></label>
+            <label class="ans-label"><input type="radio" name="q10" value="1"><span class="ans-text">Vàng / Đỏ nổi bần
+                bật 🔥</span></label>
+            <label class="ans-label"><input type="radio" name="q10" value="0"><span class="ans-text">Đen / Trắng sang
+                chảnh 🖤</span></label>
+            <label class="ans-label"><input type="radio" name="q10" value="0"><span class="ans-text">Hồng pastel / Tím
+                mộng mơ 💖</span></label>
+          </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="q-card">
+          <div class="q-num">#11</div>
+          <div class="q-text">Động vật siêu cấp hợp cạ với bạn?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q11" value="1" required><span class="ans-text">Boss Mèo
+                chảnh chọe 🐱</span></label>
+            <label class="ans-label"><input type="radio" name="q11" value="1"><span class="ans-text">Cún ngáo ngơ quấn
+                chủ 🐶</span></label>
+            <label class="ans-label"><input type="radio" name="q11" value="0"><span class="ans-text">Thích nuôi gì lạ lạ
+                🦎</span></label>
+            <label class="ans-label"><input type="radio" name="q11" value="0"><span class="ans-text">Tui lười nuôi lắmmm
+                🦥</span></label>
+          </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="q-card">
+          <div class="q-num">#12</div>
+          <div class="q-text">Quan điểm "sống ảo" trên MXH?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q12" value="0" required><span class="ans-text">Spam story
+                24/7 📸</span></label>
+            <label class="ans-label"><input type="radio" name="q12" value="1"><span class="ans-text">Lâu lâu mới thả 1
+                cục chất lượng ✨</span></label>
+            <label class="ans-label"><input type="radio" name="q12" value="0"><span class="ans-text">Thợ lặn thứ thiệt,
+                bốc hơi luôn 🤿</span></label>
+          </div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="q-card">
+          <div class="q-num">#13</div>
+          <div class="q-text">Bộ môn mà bạn dễ "đổ" nhất?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q13" value="1" required><span class="ans-text">Bóng đá
+                thần thánh ⚽</span></label>
+            <label class="ans-label"><input type="radio" name="q13" value="1"><span class="ans-text">Cầu lông quốc dân
+                🏸</span></label>
+            <label class="ans-label"><input type="radio" name="q13" value="1"><span class="ans-text">E-Sports / Game
+                gủng 🎮</span></label>
+            <label class="ans-label"><input type="radio" name="q13" value="0"><span class="ans-text">Toán học giải cứu
+                thế giới 📐</span></label>
+          </div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="q-card">
+          <div class="q-num">#14</div>
+          <div class="q-text">Thể loại sách nào lọt vào mắt xanh của bạn?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q14" value="1" required><span class="ans-text">Truyện
+                tranh cười haha 📚</span></label>
+            <label class="ans-label"><input type="radio" name="q14" value="0"><span class="ans-text">Tiểu thuyết tình
+                củm lãng mạn 🌸</span></label>
+            <label class="ans-label"><input type="radio" name="q14" value="0"><span class="ans-text">Sách Self-help /
+                Đầu tư 📈</span></label>
+            <label class="ans-label"><input type="radio" name="q14" value="1"><span class="ans-text">Đọc 1 dòng đã díp
+                mắt vô luôn 😴</span></label>
+          </div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="q-card">
+          <div class="q-num">#15</div>
+          <div class="q-text">Tự đánh giá giọng hát trong phòng tắm của bồ?</div>
+          <div class="ans-grid">
+            <label class="ans-label"><input type="radio" name="q15" value="0" required><span class="ans-text">Diva tầm
+                cỡ cỡ ca sĩ 🎤</span></label>
+            <label class="ans-label"><input type="radio" name="q15" value="1"><span class="ans-text">Gào thét đập đồ là
+                chính 💥</span></label>
+            <label class="ans-label"><input type="radio" name="q15" value="1"><span class="ans-text">Như hjjang thôi
+                (Đam mê ác) 😂</span></label>
+            <label class="ans-label"><input type="radio" name="q15" value="0"><span class="ans-text">Thôi tui hát nhép
+                thui 🤐</span></label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit-qa">XEM KẾT QUẢ NGAY VÀ LUÔN! 🚀</button>
+      </form>
+
+      <div id="qaResult" class="final-result-card">
+        <h2
+          style="font-family:'Bangers',cursive;font-size:3rem;color:var(--yellow);text-shadow:4px 4px 0 var(--black);margin-bottom:12px;">
+          ĐỘ HỢP CẠ: <span id="scoreText">0%</span></h2>
+        <p id="msgText"
+          style="font-family:'Comic Neue',cursive;font-size:1.3rem;font-weight:bold;color:var(--white);margin-bottom:24px;">
+          Đang tính toán nhân phẩm...</p>
+
+        <div
+          style="background:var(--white);border:var(--border);padding:16px;box-shadow:var(--shadow);text-align:left;margin-bottom:24px;">
+          <textarea id="resultToCopy" readonly
+            style="width:100%;height:300px;border:none;background:transparent;font-family:'Comic Neue',cursive;font-size:1.1rem;resize:none;color:var(--black); outline:none;"></textarea>
+        </div>
+
+        <div class="result-actions" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn-comic" style="background:var(--cyan);color:var(--black);"
+            onclick="copyResult()">📋 COPY ĐỂ GỬI QUA ZALO</button>
+          <a id="emailLink" href="#" class="btn-comic"
+            style="background:var(--yellow);color:var(--black);text-decoration:none;">📧 GỬI QUA EMAIL</a>
+        </div>
+      </div>
+    </div>
+  </div> <!-- End #tab-questions -->
+
+
+  <!-- ====== DIVIDER ====== -->
+  <div class="divider"></div>
+
+  <!-- ====== CONTACT ====== -->
+  <footer class="contact-section">
+    <div class="contact-inner">
+      <p class="contact-title">Ruooi!</p>
+      <p style="font-family:'Bangers',cursive; font-size:1.4rem; color:var(--cyan); letter-spacing:3px;">VŨ HOÀNG GIANG
+        — EARTH-616 — 2003</p>
+      <div class="bubble" style="max-width:500px; margin:24px auto 0; font-size:1rem;">
+        🐱 "Tui không biết nhiều thứ, nhưng những gì tui thích — tui làm hết mình. Còn hát không hay thì... mấy bạn ráng
+        chịu nha!" — <strong>Ruooi</strong>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.instagram.com/hjiang511" class="btn-comic">📸 INSTAGRAM</a>
+        <a href="https://locket.camera/links/amwQUfyRFHzTkStm9" class="btn-comic btn-blue">✉️ LOCKET</a>
+      </div>
+      <p style="font-family:'Comic Neue',cursive; color:#666; font-size:0.85rem; margin-top:32px;">
+        © 2003–present Vũ Hoàng Giang | Made with 💙 & a cat on my lap
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ====== SCROLL REVEAL ======
+    const panels = document.querySelectorAll('.panel');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const delay = parseFloat(el.style.transitionDelay || '0') * 1000;
+          setTimeout(() => {
+            el.classList.add('visible');
+          }, delay);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    panels.forEach(p => observer.observe(p));
+
+    // ====== STAT BAR ANIMATION ======
+    const statBars = document.querySelectorAll('.stat-bar-fill');
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animated');
+          barObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    statBars.forEach(b => barObserver.observe(b));
+
+    // ====== PANEL CLICK EASTER EGG ======
+    const sounds = ['POW! 💥', 'BAM! 💢', 'ZAP! ⚡', 'BONK! 🔨', 'WOW! ✨', 'YO! 🤙'];
+    panels.forEach(panel => {
+      panel.addEventListener('click', (e) => {
+        const toast = document.createElement('div');
+        toast.textContent = sounds[Math.floor(Math.random() * sounds.length)];
+        toast.style.cssText = `
+      position:fixed; z-index:9999;
+      left:${e.clientX - 30}px; top:${e.clientY - 40}px;
+      font-family:'Bangers',cursive; font-size:2rem; letter-spacing:2px;
+      color:var(--black); text-shadow:2px 2px 0 var(--yellow);
+      pointer-events:none; animation: toastPop 0.8s ease forwards;
+    `;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 800);
+      });
+    });
+
+    // inject toast animation
+    const style = document.createElement('style');
+    style.textContent = `
+  @keyframes toastPop {
+    0% { transform: scale(0.5) translateY(0); opacity:1; }
+    60% { transform: scale(1.3) translateY(-20px); opacity:1; }
+    100% { transform: scale(1.1) translateY(-40px); opacity:0; }
+  }
+`;
+    document.head.appendChild(style);
+
+    // ====== KONAMI CODE EASTER EGG ======
+    const konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+    let konamiIndex = 0;
+    document.addEventListener('keydown', (e) => {
+      if (e.keyCode === konamiCode[konamiIndex]) {
+        konamiIndex++;
+        if (konamiIndex === konamiCode.length) {
+          document.body.style.animation = 'rainbowBG 1s linear infinite';
+          const style2 = document.createElement('style');
+          style2.textContent = `@keyframes rainbowBG { 0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(360deg)} }`;
+          document.head.appendChild(style2);
+          const msg = document.createElement('div');
+          msg.innerHTML = '🎮 KONAMI CODE! +9999 ĐIỂM CHO Ruooi! 🎮';
+          msg.style.cssText = `
+        position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+        background:var(--yellow); border:6px solid var(--black);
+        box-shadow:10px 10px 0 var(--black);
+        font-family:'Bangers',cursive; font-size:2rem; letter-spacing:3px;
+        padding:24px 32px; z-index:99999; text-align:center;
+        animation: toastPop 3s ease forwards;
+      `;
+          document.body.appendChild(msg);
+          setTimeout(() => { msg.remove(); document.body.style.animation = ''; }, 3000);
+          konamiIndex = 0;
+        }
+      } else {
+        konamiIndex = 0;
+      }
+    });
+
+    // ====== TABS LOGIC ======
+    function switchTab(tabId, btnRef) {
+      if (btnRef.classList.contains('active')) return;
+
+      const flash = document.getElementById('transitionFlash');
+      const tabs = document.querySelectorAll('.tab-content');
+      const btns = document.querySelectorAll('.tab-btn');
+
+      // Pow Flash
+      flash.classList.add('active');
+
+      setTimeout(() => {
+        // Hide all tabs
+        tabs.forEach(t => t.classList.remove('active'));
+        btns.forEach(b => b.classList.remove('active'));
+
+        // Show target tab
+        document.getElementById(tabId).classList.add('active');
+        btnRef.classList.add('active');
+
+        // Reset scroll progress bar
+        document.getElementById('scrollProgress').style.width = '0%';
+
+        // Scroll to top
+        window.scrollTo({ top: document.querySelector('.tabs-nav').offsetTop, behavior: 'auto' });
+
+        // Remove Flash
+        flash.classList.remove('active');
+      }, 350);
+    }
+
+    // ====== SCROLL PROGRESS LOGIC ======
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById("scrollProgress").style.width = scrolled + "%";
+    });
+
+    // ====== GOOGLE SHEETS CONFIG ======
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw82c3wmwCcjD_Fs7i9_XERHacyZ4YKE2_FnFJjf4aX_6xFkRdWb-CX2VOJLrRGzFju/exec"; // PASTE YOUR WEB APP URL HERE
+
+    // ====== QA LOGIC ======
+    async function handleQASubmit(e) {
+      e.preventDefault();
+
+      const form = document.getElementById('qaForm');
+      const submitBtn = form.querySelector('.btn-submit-qa');
+      const userName = document.getElementById('userName').value;
+
+      let score = 0;
+      let answeredCount = 0;
+      let qnaList = "";
+      let answersData = { name: userName };
+
+      for (let i = 1; i <= 15; i++) {
+        const selectedRadio = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selectedRadio) {
+          const val = parseInt(selectedRadio.value);
+          score += val;
+          answeredCount++;
+
+          const qCard = selectedRadio.closest('.q-card');
+          const qText = qCard.querySelector('.q-text').innerText;
+          const aText = selectedRadio.nextElementSibling.innerText;
+          qnaList += `\n${i}. ${qText}\n   ➜ ${aText}\n`;
+
+          answersData[`q${i}`] = aText;
+        }
+      }
+
+      if (answeredCount < 15) {
+        alert('Hei!!! Trả lời cho hết đi chớ bỏ sót kìa! 😡');
+        return;
+      }
+
+      // Calculate Match
+      const percentage = Math.round((score / 15) * 100);
+      let role = '';
+      if (percentage >= 90) role = "TRI KỶ KIẾP TRƯỚC 💖";
+      else if (percentage >= 70) role = "BROMANCE CHÍ TÔN 🤝";
+      else if (percentage >= 40) role = "NGƯỜI LẠ BƯỚC QUA NHAU 🚶";
+      else role = "KẺ THÙ TRUYỀN KIẾP ⚔️";
+
+      answersData.score = percentage + '%';
+      answersData.role = role;
+
+      // Show result card
+      document.getElementById('scoreText').textContent = percentage + '%';
+      document.getElementById('msgText').textContent = 'Xác nhận: ' + role;
+
+      const finalMsg = `Ê tui vừa chơi quiz của ông xong! 
+Tên tui là: ${userName}
+Điểm siêu cấp hợp cạ của tui là: ${score}/15 câu! (${percentage}%)
+Tui tự thấy mình là "${role}" trong đời ông luôn dzòi 🤣
+
+--- CHI TIẾT BÀI THI ---${qnaList}
+(Ông nhớ thiết đãi khách quý đầy đủ nha!)`;
+
+      document.getElementById('resultToCopy').value = finalMsg;
+
+      // Encode for Email
+      const emailLink = document.getElementById('emailLink');
+      emailLink.href = 'mailto:gvu03@email.com?subject=Kết quả QA Test với hjjang (từ ${userName})!&body=' + encodeURIComponent(finalMsg);
+
+      document.getElementById('qaResult').classList.add('active');
+
+      // Scroll to result
+      setTimeout(() => {
+        document.getElementById('qaResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 50);
+
+      // ====== SEND TO GOOGLE SHEETS ======
+      if (SCRIPT_URL === "YOUR_SCRIPT_URL_HERE") {
+        console.warn("Script URL not configured. Data won't be saved to Google Sheets.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "ĐANG LƯU KẾT QUẢ... ⏳";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors', // Needed for GAS Web Apps
+          cache: 'no-cache',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(answersData)
+        });
+        submitBtn.innerText = "ĐÃ LƯU THÀNH CÔNG! ✅";
+        submitBtn.style.background = "#00ff00";
+      } catch (error) {
+        console.error('Error saving to Google Sheets:', error);
+        submitBtn.disabled = false;
+        submitBtn.innerText = "LỖI LƯU DỮ LIỆU! THỬ LẠI ❌";
+        submitBtn.style.background = "var(--red)";
+        submitBtn.style.color = "white";
+      }
+    }
+
+    function copyResult() {
+      const copyText = document.getElementById("resultToCopy");
+      copyText.select();
+      copyText.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(copyText.value);
+
+      const toast = document.createElement('div');
+      toast.textContent = 'COPIED! DÁN QUA ZALO THÔI COF CHỜ CHI ZẬY!! 🚀';
+      toast.style.cssText = `
+        position:fixed; bottom: 30px; left:50%; transform:translateX(-50%);
+        background:var(--yellow); color:var(--black); border: var(--border-thick);
+        box-shadow: var(--shadow-lg);
+        font-family:'Bangers',cursive; font-size:1.5rem; letter-spacing:1px;
+        padding: 16px 24px; z-index:9999;
+        animation: fadeIn 0.3s ease;
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+  </script>
+</body>
+
+</html>
